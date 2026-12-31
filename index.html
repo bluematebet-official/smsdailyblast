@@ -14,16 +14,137 @@ gtag('js', new Date());
 gtag('config', 'G-8XLNMYPZVR');
 </script>
 
-<meta http-equiv="refresh" content="2;url=https://bluematebet.com/RFA5692AA7A">
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #12343E, #030709);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.card {
+    width: 90%;
+    max-width: 380px;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #10252E, #081820);
+    border: 1px solid #80FFFF;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(0,229,255,0.3);
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #80FFFF;
+    text-shadow: 0 0 12px #00E5FF;
+}
+
+.brand {
+    color: #80FFFF;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.countdown {
+    font-size: 65px;
+    font-weight: bold;
+    color: #80FFFF;
+    text-shadow: 0 0 18px #00E5FF;
+    margin: 18px 0;
+}
+
+.progress {
+    height: 5px;
+    background: #193943;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #00E5FF;
+    box-shadow: 0 0 10px #00E5FF;
+    animation: loading 3s linear forwards;
+}
+
+@keyframes loading {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+.button {
+    display: block;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #009BB5, #80FFFF);
+    color: #031219;
+    font-weight: bold;
+    text-decoration: none;
+}
+</style>
 </head>
 
-<body style="background:#081820;color:#80FFFF;font-family:Arial;text-align:center;padding:80px 20px;">
+<body>
 
-<h2>BLUEMATEBET</h2>
-<p>Redirecting to our website...</p>
+<div class="card">
+    <div class="logo">BMB</div>
+    <div class="brand">BlueMateBet</div>
 
-<a href="https://bluematebet.com/RFA5692AA7A"
-style="color:#00E5FF;">Continue to website</a>
+    <p>Redirecting to our website...</p>
+
+    <div class="countdown" id="countdown">3</div>
+
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <a class="button"
+       href="https://bluematebet.com/RFA5692AA7A">
+        CONTINUE NOW
+    </a>
+</div>
+
+<script>
+const destination = "https://bluematebet.com/RFA5692AA7A";
+let seconds = 3;
+let redirected = false;
+
+function redirectNow() {
+    if (redirected) return;
+    redirected = true;
+    window.location.replace(destination);
+}
+
+const timer = setInterval(function() {
+    seconds--;
+    document.getElementById("countdown").textContent = seconds;
+
+    if (seconds <= 0) {
+        clearInterval(timer);
+
+        gtag('event', 'auto_redirect', {
+            'campaign_source': 'smsdailyblast',
+            'event_callback': redirectNow,
+            'event_timeout': 1000
+        });
+
+        setTimeout(redirectNow, 1000);
+    }
+}, 1000);
+</script>
 
 </body>
 </html>
